@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ona tili va adabiyot — 1-variant (Mock)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --accent-bg: #eff6ff;
+      --success: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+    }
+    .badge {
+      background: var(--accent-bg);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-type {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .q-text {
+      white-space: pre-line;
+      line-height: 1.55;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 14.5px;
+      line-height: 1.4;
+    }
+    .option-label:hover {
+      background: #f9fafb;
+    }
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    .ab-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .essay-section {
+      border: 2px solid var(--primary);
+      background: #ffffff;
+    }
+    .essay-rules {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+      color: #374151;
+    }
+    .essay-rules ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .word-counter {
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+    }
+    .submit-btn {
+      width: 100%;
+      max-width: 820px;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ona tili va adabiyot — 1-variant</h1>
+  <div class="badge" id="progressBadge">0 / 42 javob</div>
+</header>
+
+<div class="container">
+  <div id="questionsContainer"></div>
+
+  <!-- OXIRGI QISM: ESSE YOZISH BO'LIMI -->
+  <div class="card essay-section" id="essaySection">
+    <div class="q-header">
+      <span class="q-num">II QISM. ESSE YOZISH TOPSHIRIG‘I (75 ballik tizim)</span>
+      <span class="q-type">Yozma ish</span>
+    </div>
+    <div class="q-text" id="essayTopic"></div>
+    <div class="essay-rules">
+      <strong>Esse yozish talablari:</strong>
+      <ul id="essayRulesList"></ul>
+    </div>
+    <textarea
+      id="essayInput"
+      rows="14"
+      placeholder="Esseni shu yerga yozing (Kirish, Asosiy qism, Xulosa)..."
+    ></textarea>
+    <div class="word-counter">So‘zlar soni: <strong id="wordCount">0</strong> ta</div>
+  </div>
+</div>
+
+<div class="footer-bar">
+  <button class="submit-btn" id="submitBtn">
+    Yakunlash va Telegramga yuborish 📩
+  </button>
+</div>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  const QUESTIONS = [
+    { id: 1, type: "mcq", text: "Imloviy jihatdan to‘g‘ri yozilgan so‘zlar qatorini toping.", options: { A: "zuluk, charog‘on, zirabcha", B: "zug‘um, oshiyon, zarxal", C: "zahmatkash, salavot, yuvosh", D: "zikir, g‘aloyon, ozuqa" } },
+    { id: 2, type: "mcq", text: "Imloviy jihatdan to‘g‘ri yozilgan nomlar qatorini toping.", options: { A: "O‘zbekiston Respublikasi Moliya vazirligi, Janubiy Afrika Respublikasi", B: "Xalq Demokratik Partiyasi, Osiyo Taraqqiyot Banki", C: "O‘zbekiston Milliy universiteti, Jahon sog‘liqni saqlash tashkiloti", D: "Yoshlar Ishlari Agentligi, O‘zbekiston Respublikasi Soliq qo‘mitasi" } },
+    { id: 3, type: "mcq", text: "Qaysi javobda so‘zning muqobili xato berilgan?", options: { A: "anonim — ...", B: "remont — ta’mirlamoq", C: "auksion — kimoshdi savdosi", D: "onlayn — masofaviy ta’lim" } },
+    { id: 4, type: "mcq", text: "Nutqda o‘zaro ma’nodoshlik hosil qila oladigan so‘zlar berilgan javobni belgilang.", options: { A: "omil, mohiyat, sabab", B: "yo‘sin, larz, xarj", C: "daromad, shijoat, kuch", D: "g‘ayrat, holat, mablag‘" } },
+    { id: 5, type: "mcq", text: "Gapdagi qo‘shimcha qo‘llash bilan bog‘liq uslubiy xatoni bartaraf etish uchun quyidagi qaysi grammatik amal bajarilishi lozim?\n«Ayiq yonida ketayotgan bo‘ridan birzumda o‘tib ketdi. O‘rmonga kiraverishda burni ajib bir hisni tuydi, shunday yonginasiga asalarilar uyasini ko‘rdi, barmog‘ini asalga botirib, yalay ketdi.»", options: { A: "Bir o‘rinda belgisiz qo‘llangan qaratqich kelishigini tiklash lozim.", B: "Bir o‘rinda jo‘nalish kelishigi o‘rnida o‘rin-payt kelishigini qo‘llash lozim.", C: "Bir o‘rinda tushum kelishigini belgisiz qo‘llash lozim.", D: "Bir o‘rinda zamon qo‘shimchasi sinonimi bilan almashtirilishi lozim." } },
+    { id: 6, type: "mcq", text: "Qaysi gapda so‘z qo‘llash bilan bog‘liq uslubiy xatolik kuzatilgan?", options: { A: "Soldatlar horgan, saf siyraklashgan bo‘lsa-da, yangi kuchlar, qurol, aslaha-anjomlar kelishi to‘xtamagan.", B: "Har qanday nusxa, taqlid ko‘pincha asliyatdan erkinroq, mukammalroq, ayniqsa, serdavo bo‘lishi ayon.", C: "Olib borilgan tezkor tadbir natijasida jinoyatchilikni vujudga keltirgan voqeaning barcha maxfiy sirlari oshkor bo‘ldi.", D: "Odamlarning eng yaxshisi g‘azabi sekin kelib, tez qaytadiganlar hisoblanadi." } },
+    { id: 7, type: "mcq", text: "She’riy parchada qatnashgan qo‘shimchalar haqida berilgan to‘g‘ri hukmlar sonini toping.\n«Asli ko‘z yosh, qon oralab toyib o‘sdik biz,\nQon — yorug‘lik. Yorug‘lashdik. Boyib o‘sdik biz.\n... sari kuchlandik,\nQirqqanlari, kesganlari ...\nQanotlarni tag‘in kengroq yoyib o‘sdik biz»\n1) So‘z yasovchi va sintaktik shakl yasovchi qo‘shimchalarning o‘zaro omonimligi kuzatilgan.\n2) Yordamchi fe’l bilan almashtirish mumkin bo‘lgan so‘z yasovchi qo‘shimcha qatnashgan.\n3) Lug‘aviy shakl yasovchilar faqat ismlar tarkibida kelgan.\n4) Fe’l asosga sifat yasovchi qo‘shimcha qo‘shilgan.\n5) So‘z yasovchi qo‘shimchani boshqa sinonim variant bilan almashtirib qo‘llash mumkin.", options: { A: "ikkitasi", B: "uchtasi", C: "to‘rttasi", D: "beshtasi" } },
+    { id: 8, type: "mcq", text: "Quyidagi parchada qatnashgan fe’l shakllari haqida berilgan to‘g‘ri fikrlar sonini toping.\n«Insonlar yaxshi amal qilsa, shunga mos mukofotini, albatta, oladi. Zararli, nopok ishlar bilan shug‘ullangan kishining qalbini qabohat egallaydi.»\n1) Shart mayli shaklidagi qo‘shma fe’l.\n2) O‘zlik nisbat shaklidagi sifatdosh.\n3) ... yasama fe’l.\n4) O‘timli va o‘timsiz fe’l.\n5) Xabar maylidagi sof fe’l.", options: { A: "bittasi", B: "ikkitasi", C: "uchtasi", D: "to‘rttasi" } },
+    { id: 9, type: "mcq", text: "Quyida berilgan parchada qavs belgisi o‘rnida qaysi yordamchini qo‘yish orqali gap mazmunini saqlab qolish mumkin?\n«Qarorga binoan, jismoniy shaxslarga mo‘ljallangan kredit, muddatli to‘lov, nasiya savdoga oid har qanday reklamada tovarning (ishning, xizmatning) joriy qiymatiga nisbatan qancha summa qo‘shib to‘lanishi kerakligi xususidagi ma’lumotlar bo‘lishi shartligi belgilanmoqda.»", options: { A: "ya’ni", B: "hamda", C: "yoki", D: "balki" } },
+    { id: 10, type: "mcq", text: "Quyidagi parchada qatnashgan gap bo‘laklari haqida berilgan xato fikrni aniqlang.\n«Yaxshini yomondan, oqni qoradan ajrata oladigan insongina bu hikmatlar mag‘zini chaqa oladi. Yengil-yelpi hayot tarziga o‘rgangan kishilar dunyoni faqat o‘z qarichi bilan o‘lchaydi. Bundaylarga nasihat qilish yozda qor yog‘ishini kutishga o‘xshaydi.»", options: { A: "Sifat bilan ifodalangan vositasiz to‘ldiruvchi vositali to‘ldiruvchiga tobelangan.", B: "Vositasiz to‘ldiruvchiga tobelangan qaratqichlar faqat bir xil so‘z turkumi bilan ifodalangan.", C: "Payt holining vositasiz to‘ldiruvchiga tobelanishi kuzatilgan.", D: "Kesimga bevosita va bilvosita bog‘langan vositali hamda vositasiz to‘ldiruvchilar qatnashgan." } },
+    { id: 11, type: "mcq", text: "Gapdagi so‘zlarning mazmun va grammatik jihatdan bog‘lanishi to‘g‘ri ko‘rsatilgan javobni aniqlang.\n«Jamiyatda kitobxonlik madaniyatini yuksaltirish, aholini badiiy va ilmiy adabiyotlarga keng jalb etish hamda mutolaa orqali ma’naviy kamolotga erishish g‘oyalarini targ‘ib qilishga qaratilgan tashabbuslar ta’sirida turli yoshdagi insonlarning adabiyotga bo‘lgan qiziqishi sezilarli ravishda ortib bormoqda.»", options: { A: "tashabbuslar ortib bormoqda, insonlarning qiziqishi", B: "aholini jalb etish, sezilarli ravishda", C: "jamiyatda targ‘ib qilish, badiiy kamolot", D: "yuksaltirish g‘oyalari, qiziqish ortib bormoqda" } },
+    { id: 12, type: "mcq", text: "Quyidagi parchada qo‘llangan tinish belgilari haqida berilgan xato fikrni toping.\n«Bu maqtovdan kichik boshliq jo‘shibdi,\nTilni tilga, elni elga qo‘shibdi!\n«Ey, oll...» — debdi topgan-tutgan borini,\nAyamabdi hatto siym-u zarini.»", options: { A: "Tire tinish belgisi ko‘chirma va muallif gapi orasida qo‘llangan.", B: "Undalmani boshqa bo‘laklardan ajratish uchun vergul qo‘yilgan.", C: "Ko‘chirma gap qo‘shtirnoqqa olingan.", D: "Bog‘lovchisiz qo‘shma gap qismlari orasida vergul qo‘yilgan." } },
+    { id: 13, type: "mcq", text: "Abdulla Qodiriyning «O‘tkan kunlar» romanidan olingan ushbu parchada aks etgan Zaynabning fojiasi to‘g‘ri izohlangan javobni aniqlang.\n«Kumushning yaqinlarig‘ina emas, balki fojiadan xabardor bo‘lg‘an shaharning katta-kichigi Zaynabka beriladirgan jazoni erta-kech kutmakda edilar. Biroq fojianing o‘ninchi kunlarida Zaynabning jinni bo‘lib, ochiq ko‘yi ko‘chada yurgan xabari va og‘asi tomonidan ushlanib kishanga solingan mojarosi eshitildi. Zaynabning jununi qozilar va tabiblar tarafidan ham tasdiq etilgach, uning ustidagi jazo ko‘tarildi. Darhaqiqat, aqldan ozib ko‘chalarda ochiq kezish va kishanga tushishning o‘zi ham Zaynab uchun kichkina jazo hisoblanmas edi».", options: { A: "O‘z baxti uchun kurasha olmagan irodasiz ayolning shaxsiy fojiasi aks etgan.", B: "Orzu-havas yo‘lida o‘z baxtidan ixtiyoriy kechgan itoatkor kelin fojiasi aks etgan.", C: "Ijtimoiy tazyiq ostida shakllangan tizim qurbonining fojiasi aks etgan.", D: "Rashk va adovat botqog‘iga o‘z ixtiyori bilan botgan jinoyatchi ayol fojiasi aks etgan." } },
+    { id: 14, type: "mcq", text: "G‘afur G‘ulomning «Mening o‘g‘rigina bolam» hikoyasida ilgari surilgan asosiy g‘oya to‘g‘ri izohlangan javobni aniqlang.", options: { A: "Odam har qanday vaziyatda ham hushyor bo‘lishi, mol-mulkini asrashi lozim.", B: "Mehr va insoniy munosabat hatto jinoyat yo‘liga kirgan kishini ham tarbiyalashi mumkin.", C: "Yetimlarning haqqidan qo‘rqish va ularga yordam berish muqaddas burch sanaladi.", D: "Jamiyatdagi qashshoqlik insonni jinoyat yo‘liga kirishga majbur qiladi." } },
+    { id: 15, type: "mcq", text: "Sadriddin Ayniyning «Sudxo‘rning o‘limi» qissasidan olingan quyidagi parcha mazmuni haqida berilgan to‘g‘ri hukmni aniqlang.\n«— Sizga ham, shariatingizga ham kishining ko‘ngli ishonmay qoldi, — dedi Arbob Ro‘zi noibga qarab.\n— Qani, qani, nega? — deb so‘radi noib.\n— Siz doim menga «shariat bizning qo‘limizda, uni har vaqt sizning foydangizga ishlataman», der edingiz. Bugun butunlay Muhsinning foydasiga ishlatib yubordingiz-ku.\n— Durust, men shariat bizning qo‘limizda deb edim, ammo «mening qo‘limda» degan emasman, dedi noib. — Mendan boshqa ham shariat peshvolari bor. Ular muftilar, ular Muhsinga yo‘l topib berganlar. Albatta, ular bu yo‘lni unga arzonga sotmaganlar, ular ham shariat ustidan non yeyishi kerak.»", options: { A: "Shariat peshvolarining o‘zaro kelishmovchiligi adolatning qaror topishiga xizmat qilgani ko‘rsatilgan.", B: "Din arboblarining ilm-ma’rifat yo‘lidagi xizmatlari xolisona e’tirof etilgan.", C: "Amir tuzumida adolat mezoni haqiqatda emas, to‘lanadigan pulda bo‘lgani fosh etilgan.", D: "Oddiy xalqning diniy qonunlarni bilmasligi ularni qiyin ahvolga solgani ta’kidlangan." } },
+    { id: 16, type: "mcq", text: "Sharaf Boshbekovning «Temir xotin» dramasidan olingan ushbu parchadagi ... tushunchasi qanday badiiy maqsadni ifodalash uchun xizmat qilganini aniqlang.\n«... men elektromagnit to‘lqinlari tarqat... qirq yildan beri ... Son elektromagnit to‘lqinlari tarqatyapman... tug‘ilganingdan beri. Eshmat tarqatyapti. Abduravim. Mamarayim tarqatyapti — qabul qiladigan apparat yo‘q! Shuning uchun, Qumri, har bir idoraning tepasida lokator bo‘lishi kerak. Bitta bayroq, bitta lokator! Bitta bayroq, bitta lokator. Hozir-chi. Faqat bitta bayroqning o‘zi turibti...»", options: { A: "hukumatga qattiqqo‘l boshqaruvchi lozimligini ta’kidlash uchun", B: "hukumatning xalq dardini tinglamayotganligini ifodalash uchun", C: "bu davrda ilm-fan yaxshi rivojlanmaganligini ko‘rsatish uchun", D: "hukumatning iqtisodiy qashshoqligini ko‘rsatish uchun" } },
+    { id: 17, type: "mcq", text: "Abdulhamid Cho‘lponning «Vijdon erki» she’rining mazmuniga oid to‘g‘ri fikrni aniqlang.\n«Ay tutqunlar... ay ezilgan,\nAy qiynalgan yo‘qsul ellar.\nAy umidsiz, ay chizilgan\nDor oldiga... oppoq dillar!\nAy bevalar, bechoralar,\nAy bog‘langan kishanlarga,\nAy erk uchun ovoralar.\nKo‘p yalinmang siz ularga!\nBo‘rilardan omon kutmak\nTentaklarning ishidir al:\nHar moment hatlab o‘tmak\nTurmushda eng to‘g‘ri bir yo‘l!\nZulm oldida har bir narsa,\nEhtimolki, bo‘yin egar.\nAgar zulm avjiga kelsa,\nKo‘k boshi-da yerga tegar.\nHayvonlarga, insonlarga\nZulm ega bo‘lmay qolmas,\nFaqat erkin vijdonlarga\nEga bo‘lmoq mumkin emas!...»", options: { A: "She’rda zulm avjiga chiqqanda ham inson qadri bukilmasligi, hech qachon bo‘yin egmasligi aytilgan.", B: "She’rda lirik qahramonning tutqunlarni zulmga qarshi ulardan omonlik so‘rashga chaqirishi ifodalangan.", C: "She’rda zulm har narsani bo‘ysundira olsa-da, erkin vijdon ustidan hukmronlik qila olmasligi ta’kidlangan.", D: "She’rda erk uchun kurashdan ko‘ra sabr qilish oqilona yo‘l ekani ifodalangan." } },
+    { id: 18, type: "mcq", text: "«O‘rgimchak va uning to‘ri» matni mazmuniga mos to‘g‘ri shakllantirilgan fikrni aniqlang.", options: { A: "O‘rgimchakning to‘r to‘qish qobiliyati uning barcha hayotiy ehtiyojlarini to‘liq ta’minlaydi.", B: "O‘rgimchaklar tabiatdagi oziq zanjirining muhim bo‘g‘inlaridan biridir.", C: "To‘rning mustahkamligi ipak tolasining qalinligi bilan belgilanadi.", D: "O‘rgimchaklar to‘rni faqat bir marta to‘qiydi." } },
+    { id: 19, type: "mcq", text: "Matnda AKS ETMAGAN fikrni aniqlang.", options: { A: "O‘rgimchakning biologik tuzilishi va to‘rning fizik xususiyatlari birgalikda uning yashashiga xizmat qiladi.", B: "Olimlar qurilish va tibbiyotning ba’zi sohalarida o‘rgimchak to‘ridan foydalanishmoqda.", C: "Oyoq tuzilishi o‘rgimchakning to‘rda erkin harakatlanishini ta’minlaydi.", D: "O‘rgimchaklar hasharotlar sonini tabiiy ravishda nazorat qilishga yordam beradi." } },
+    { id: 20, type: "mcq", text: "Matnning raqamlab ko‘rsatilgan qaysi qismida uslubiy xatolikni yuzaga keltirgan gap qatnashgan?", options: { A: "4", B: "2", C: "3", D: "1" } },
+    { id: 21, type: "mcq", text: "Matn mazmunida aks etgan ma’lumotni aniqlang.", options: { A: "To‘rning barcha tolalari yopishqoq bo‘lgani uchun o‘lja undan qochib qutula olmaydi.", B: "To‘rning ayrim qismlari turli vazifalarni bajarishi uning samaradorligini oshiradi.", C: "O‘rgimchak yer yuzi bo‘ylab tarqalgan bo‘lib, barcha iqlim mintaqalarida uchratish mumkin.", D: "O‘rgimchak uzoq yashagani sababli mustahkam to‘r to‘qiy oladi." } },
+    { id: 22, type: "mcq", text: "Matn mazmuniga mos to‘g‘ri shakllantirilgan fikrni aniqlang.", options: { A: "O‘rgimchaklarning barchasi bir xil turdagi to‘r to‘qiydi.", B: "To‘r nihoyatda qalin va pishiq bo‘lgani uchun keladigan zarbani qabul qilmaydi.", C: "O‘rgimchaklarning barcha turlarida yashash tarzi bir xil kechadi.", D: "O‘rgimchaklarning ko‘payishi tuxum qo‘yish usuli yordamida hosil bo‘ladi." } },
+    { id: 23, type: "mcq", text: "«Pastga uchayotgan qiz» hikoyasi mazmuniga oid to‘g‘ri javob berilgan qatorni aniqlang.", options: { A: "Yoshlarning orzu-havaslari, odob-axloq yo‘lidagi xatolari tarbiya yetishmasligidan kelib chiqishi tasvirlangan.", B: "Jamiyatdagi iqtisodiy tengsizlik insonlar orasidagi moliyaviy tabaqalanish ochib berilgan.", C: "Inson umrining shiddat bilan o‘tishi hamda yoshlik vaqtinchalik jilvakorlik ekani yoritilgan.", D: "Insonning jamiyatdagi mavqeyi uning moddiy imkoniyatlari va modaga bo‘lgan munosabati bilan belgilanadi." } },
+    { id: 24, type: "mcq", text: "Hikoyadagi Marta obrazi haqida berilgan to‘g‘ri ma’lumotni aniqlang.", options: { A: "U yengil-yelpi hayot tarziga moslashgan, ma’naviy buzuq va tarbiyasiz qiz timsoli sanaladi.", B: "U moddiy boylikka erishish uchun barcha qadriyatlardan voz kechgan shaxsiyat sifatida gavdalanadi.", C: "U o‘z hayotini ongli ravishda xavfga qo‘yib, jamiyat qoidalariga qarshi isyon ko‘targan qahramondir.", D: "U umri poyoniga yetayotganini kechikib anglagan, vaqt shiddatiga dosh berolmagan timsoldir." } },
+    { id: 25, type: "mcq", text: "Hikoyadagi [1] raqami bilan ajratib ko‘rsatilgan parcha haqida berilgan to‘g‘ri hukmni aniqlang.", options: { A: "Parchada yuqori tabaqaning boshqalar hayoti va fojiasiga tomoshabincha, beparvo munosabati hajv qilingan.", B: "Parchada boylar hayotidagi samimiy muloqot va yoshlarga ko‘rsatilgan g‘amxo‘rlik aks ettirilgan.", C: "Parchada kibor jamiyati va oddiy ishchilar sinfining hayot tarzidagi tafovutlar ko‘rsatilgan.", D: "Parchada yuqori qavatdagi xonadonlarning qimmatligi faqat u yerdagi damlarning nihoyatda boyligi bilan izohlangan." } },
+    { id: 26, type: "mcq", text: "Hikoyadagi [2] raqami bilan ajratib ko‘rsatilgan parcha haqida berilgan to‘g‘ri hukmni aniqlang.", options: { A: "Parchada qahramonning qiyinchilikdan va yolg‘izlikdan qutulib, tinch hayotga erishgani bayon qilingan.", B: "Parchada yoshlik va go‘zallikning barham topishi hamda inson umrining fojiali yakuni aks etgan.", C: "Parchada er-xotinning ko‘cha hodisalariga nisbatan o‘ta hushyor va mas’uliyatli munosabati yoritilgan.", D: "Parchada pastki qavatda yashovchi insonlarning ma’naviy jihatdan yuqori tabaqadan ustunligi isbotlangan." } },
+    { id: 27, type: "mcq", text: "Hikoyadagi idora xodimlari bilan bog‘liq parcha yuzasidan to‘g‘ri izoh berilgan qatorni aniqlang.", options: { A: "Ishchilarning qizga hasad bilan qarashi insonning o‘tib ketgan yoshlikka bo‘lgan armonini anglatadi.", B: "Idora xodimlarining harakatlari jamiyatda ildiz otgan ko‘zbo‘yamachilik va soxtalikni ochib bergan.", C: "Yuqori va pastki qavatdagi odamlar jamiyatdagi odamlarning moddiy holatini ko‘rsatib bergan.", D: "Xodimlarning deraza yoniga yugurishi ularning erkinlik istayotganiga ishora qilgan." } },
+    { id: 28, type: "mcq", text: "G‘azal matla’sining mazmuni qaysi javobda to‘g‘ri izohlangan?", options: { A: "Yorning sochi va yuzining ifori tabiatdagi jamiki gullardan ustun turishi ta’kidlanmoqda.", B: "Yor oshiqdan uning go‘zalligi va xushbo‘y zulfi el orasida tarqalmasligini so‘ramoqda.", C: "Yor o‘z sochlarini yuziga yoyib, dunyo bog‘idagi barcha tinchlikni buzishga urinmoqda.", D: "Oshiq yorning zulfini sunbulga, go‘zal yuzini esa gulga o‘xshatmoqda." } },
+    { id: 29, type: "mcq", text: "G‘azalda quyida berilgan tashbehlardan nechtasi uchramaydi?\n1) Yorning noz-ishvali ko‘zlari odamlar joniga qasd qiluvchi sho‘x qotillarga o‘xshatib tasvirlanadi.\n2) Yorning o‘tkir kipriklari ko‘ngillarni ovlash uchun maxsus saf tortgan lashkarga o‘xshatiladi.\n3) Yor o‘zining suzmali va mastona ko‘zlari bilan qalblarni ovlaydigan ovchiga o‘xshatiladi.\n4) Oshiq ishqiy holati va chekayotgan iztirobi bilan Majnunga qiyoslanadi.\n5) Oshiqning qonli ko‘zyoshlari may shishasidan oqayotgan sharobga o‘xshatiladi.", options: { A: "uchtasi", B: "ikkitasi", C: "bittasi", D: "hammasi ishtirok etgan" } },
+    { id: 30, type: "mcq", text: "G‘azal mazmuniga oid noto‘g‘ri ma’lumotni aniqlang.", options: { A: "Lirik qahramon zohidni ma’rifat sharobidan bahramand bo‘lishga da’vat etadi.", B: "Mushk yorning sochiga qul bo‘lishga munosib emasligi va bu da’vodan voz kechishi aytiladi.", C: "Oshiq ko‘ngillarning yaralanishini yor kipriklarining harakati bilan bog‘laydi.", D: "Orifning ko‘ngil sahifasida faqat ilohiy yor bo‘lib, ortiqcha dunyoviy xayollar bo‘lmasligi kerak." } },
+    { id: 31, type: "mcq", text: "G‘azalda quyidagi qaysi badiiy san’atlardan foydalanilgan?\n1) Tardi aks — so‘zlarning o‘rin almashib takrorlanishi;\n2) Apostrofa — jonsiz narsalarga murojaat qilish;\n3) Istiora — biror so‘zni boshqa so‘z orqali ifodalash;", options: { A: "1, 2", B: "1, 2, 3", C: "1, 3", D: "2, 3" } },
+    { id: 32, type: "mcq", text: "G‘azal maqta’sining mazmuni qaysi javobda to‘g‘ri izohlangan?", options: { A: "Faqih Navoiyning ishq yo‘lini to‘g‘ri tushunib, unga haqiqiy ilohiy sharobdan taqdim etadi.", B: "Navoiyning nasibasi ishq sharobi bo‘lgani uchun dindor kishi uni malomat qilmasligi kerak.", C: "Navoiy dindor kishining ta’nalariga chidamay, o‘zining ishqiy qismatidan butunlay voz kechmoqda.", D: "Dindor kishi Navoiyni ayblash orqali uni ishq va may sharobidan qutqarishga urinmoqda." } },
+    { id: 33, type: "match", text: "33-gapni quyidagi izohlardan (A–F) mosiga moslashtiring:\n«Bir kun hamroh bo‘ldi menga fe’li tor,\nO‘tlar chaqnab ketdi chekkan ohimdan.\nDedim: — Do‘zaxingga mayliga yubor,\nYo rab, qutqar meni shu hamrohimdan.»", choices: { A: "so‘z-gap ishtirok etgan", B: "undalma ishtirok etgan", C: "to‘liqsiz gap ishtirok etgan", D: "kiritma ishtirok etgan", E: "ajratilgan bo‘lak ishtirok etgan", F: "atov gap ishtirok etgan" } },
+    { id: 34, type: "match", text: "34-gapni quyidagi izohlardan (A–F) mosiga moslashtiring:\n«Bir kun hamroh bo‘ldi bag‘ri keng siymo,\nAsar ham qolmadi o‘sha ohimdan.\nDedim: Mayli, qilma jannatni ato,\nFaqat ajratmagin shu hamrohimdan.»", choices: { A: "so‘z-gap ishtirok etgan", B: "undalma ishtirok etgan", C: "to‘liqsiz gap ishtirok etgan", D: "kiritma ishtirok etgan", E: "ajratilgan bo‘lak ishtirok etgan", F: "atov gap ishtirok etgan" } },
+    { id: 35, type: "match", text: "35-gapni quyidagi izohlardan (A–F) mosiga moslashtiring:\n«Bahor kunlarida kuzning havosi.\nTanimni junjitar oqshomgi shamol.\nNega buncha g‘amgin nayning navosi,\nNega qalbim to‘la o‘kinch va malol?»", choices: { A: "so‘z-gap ishtirok etgan", B: "undalma ishtirok etgan", C: "to‘liqsiz gap ishtirok etgan", D: "kiritma ishtirok etgan", E: "ajratilgan bo‘lak ishtirok etgan", F: "atov gap ishtirok etgan" } },
+    { id: 36, type: "open", text: "Quyidagi ma’nolarni ifodalaydigan shakldoshlik xususiyatiga ega bo‘lgan iborani toping:\n• bilinar-bilinmas, mayda\n• cheksiz, poyoni ko‘rinmaydigan" },
+    { id: 37, type: "open", text: "Quyidagi gapda xato qo‘llangan tinish belgisini toping va uning o‘rniga qo‘llanishi lozim bo‘lgan to‘g‘ri tinish belgisini yozing:\n«Mehr-oqibat bilan parvarish qilingan gullar atrofga go‘zallik va tarovat ulashadi. Inson qalbi ham shunday — agar unga ezgulik, g‘amxo‘rlik va hurmat singdirilsa, hayotimiz gulxona misoli fayzli va nurafshon bo‘ladi.»" },
+    { id: 38, type: "open", text: "Qo‘shimcha qo‘llash bilan bog‘liq uslubiy xatolik mavjud bo‘lgan so‘zni aniqlang va xatoni bartaraf etgan holatda yozing:\n«Bo‘lib o‘tgan yig‘ilishda jamiyatda ro‘y berayotgan o‘zgarishlarga befarq, o‘z ishiga loqaydsiz munosabatda bo‘lgan ijtimoiy xodimlar qattiq tanqid qilindi.»" },
+    { id: 41, type: "open_ab", text: "Berilgan ikki gapni mazmun va grammatik jihatdan to‘g‘ri bog‘lang:\n1) Atrof-muhitni asrash borasidagi targ‘ibot ishlari izchil davom ettirilishi lozim.\n2) Tabiat boyliklari kelajak avlod uchun ham sog‘lom va barqaror holatda saqlanib qolsin.\na) Birinchi va ikkinchi gapni qanday grammatik vosita yordamida to‘g‘ri bog‘lash mumkin?\nb) Bog‘lovchi vosita qo‘shma gap qismlari orasida qanday mazmuniy munosabatni hosil qiladi?" },
+    { id: 42, type: "open_ab", text: "She’riy parchani tahlil qiling va savollarga javob yozing:\n«Qoshing ichra rishtayi jonimg‘a chirmang‘an ko‘ngul,\nAnkabutedurki, aylabdur vatan mehrob aro.»\na) Parchada yorning qoshi nimaga o‘xshatilgan?\nb) She’rning ikkinchi misrasi qaysi badiiy san’atni vujudga keltirgan?" },
+    { id: 43, type: "open_ab", text: "She’riy parcha qofiyasini tahlil qiling va yozing:\n«Barcha parilar, ey jon, girdingda zor-u hayron,\nGo‘yo erur namoyon oy tegrasinda hola.»\na) Qofiyadosh so‘zlardagi raviyni toping.\nb) Raviyning o‘rniga ko‘ra qofiyaning qaysi turi hosil bo‘lgan?" },
+    { id: 44, type: "open_ab", text: "Quyidagi she’riy parchani tahlil qiling va savollarga javob yozing:\n«Vasldin so‘z derga yo‘q yoro manga,\nHajr aro rahm aylagil, yoro, manga.\nO‘qung etti ko‘p yamon yoro manga,\nMarhami lutfung bila yoro manga.»\na) She’riy parcha qaysi janrda ekanligini yozing.\nb) Qaysi so‘z she’riy parcha janrini belgilovchi vosita bo‘lgan?" }
+  ];
+
+  const ESSAY = {
+    topic: "Zamonaviy jamiyatda olimlar va texnologiya sohasi mutaxassislari san’atkorlarga nisbatan ko‘proq qadrlanayotgani sezilmoqda:\n• ba’zilar fan va texnologiyani jamiyat ravnaqi, iqtisodiy o‘sish hamda ijtimoiy rivojlanishning asosiy omili, deb hisoblaydi;\n• boshqalar esa san’at va insonning ma’naviy hayoti hamda madaniy taraqqiyoti uchun muhim ahamiyatga ega ekanligini ta’kidlaydi.",
+    rules: [
+      "Fikr-mulohazalarni publitsistik uslubda bayon qilish.",
+      "Mantiqiy izchillik va adabiy til me’yorlariga amal qilish.",
+      "Kirish: 2–3 jumla, vaziyat matnini aynan ko‘chirmaslik.",
+      "Asosiy qism: kamida 3 xatboshi, tomonlar qarashlari va shaxsiy mulohazalar hayotiy misollar bilan.",
+      "Xulosa: 2–3 jumla, asosiy qismni umumlashtirish.",
+      "Reja tuzilmaydi, epigraf qo‘yilmaydi."
+    ]
+  };
+
+  const userAnswers = {};
+  const qContainer = document.getElementById("questionsContainer");
+  const progressBadge = document.getElementById("progressBadge");
+
+  function updateProgress() {
+    const answered = Object.values(userAnswers).filter((v) => {
+      if (typeof v === "string") return v.trim().length > 0;
+      if (v && typeof v === "object") return (v.a || "").trim().length > 0 || (v.b || "").trim().length > 0;
+      return false;
+    }).length;
+    progressBadge.textContent = `${answered} / ${QUESTIONS.length} javob`;
+  }
+
+  QUESTIONS.forEach((q) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const header = document.createElement("div");
+    header.className = "q-header";
+    const typeText =
+      q.type === "mcq" ? "Test (A–D)" :
+      q.type === "match" ? "Moslashtirish (A–F)" :
+      q.type === "open" ? "Qisqa javob" : "Yozma javob (a / b)";
+    header.innerHTML = `<span class="q-num">${q.id}-savol</span><span class="q-type">${typeText}</span>`;
+    card.appendChild(header);
+
+    const textEl = document.createElement("div");
+    textEl.className = "q-text";
+    textEl.textContent = q.text;
+    card.appendChild(textEl);
+
+    if (q.type === "mcq" || q.type === "match") {
+      const opts = q.type === "mcq" ? q.options : q.choices;
+      const optBox = document.createElement("div");
+      optBox.className = "options";
+
+      Object.entries(opts).forEach(([key, val]) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q_${q.id}`;
+        radio.value = key;
+
+        radio.addEventListener("change", () => {
+          userAnswers[q.id] = key;
+          optBox.querySelectorAll(".option-label").forEach((el) => el.classList.remove("selected"));
+          label.classList.add("selected");
+          updateProgress();
+        });
+
+        const span = document.createElement("span");
+        span.innerHTML = `<strong>${key})</strong> ${val}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optBox.appendChild(label);
+      });
+
+      card.appendChild(optBox);
+    } else if (q.type === "open") {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Javobingizni yozing...";
+      input.addEventListener("input", () => {
+        userAnswers[q.id] = input.value;
+        updateProgress();
+      });
+      card.appendChild(input);
+    } else if (q.type === "open_ab") {
+      const abBox = document.createElement("div");
+      abBox.className = "ab-group";
+
+      const inputA = document.createElement("input");
+      inputA.type = "text";
+      inputA.placeholder = "a) javobini yozing...";
+
+      const inputB = document.createElement("input");
+      inputB.type = "text";
+      inputB.placeholder = "b) javobini yozing...";
+
+      const syncAB = () => {
+        userAnswers[q.id] = { a: inputA.value, b: inputB.value };
+        updateProgress();
+      };
+      inputA.addEventListener("input", syncAB);
+      inputB.addEventListener("input", syncAB);
+
+      abBox.appendChild(inputA);
+      abBox.appendChild(inputB);
+      card.appendChild(abBox);
+    }
+
+    qContainer.appendChild(card);
+  });
+
+  // Esse mavzusi va qoidalarini chiqarish
+  document.getElementById("essayTopic").textContent = ESSAY.topic;
+  const rulesUl = document.getElementById("essayRulesList");
+  ESSAY.rules.forEach((r) => {
+    const li = document.createElement("li");
+    li.textContent = r;
+    rulesUl.appendChild(li);
+  });
+
+  const essayInput = document.getElementById("essayInput");
+  const wordCountEl = document.getElementById("wordCount");
+  essayInput.addEventListener("input", () => {
+    const words = essayInput.value.trim().split(/\s+/).filter(Boolean);
+    wordCountEl.textContent = words.length;
+  });
+
+  // Yakunlash va Telegramga yuborish
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    const payload = {
+      variant: 1,
+      answers: userAnswers,
+      essay: essayInput.value.trim(),
+      word_count: essayInput.value.trim().split(/\s+/).filter(Boolean).length
+    };
+
+    if (tg && tg.initData) {
+      tg.sendData(JSON.stringify(payload));
+    } else {
+      alert("Veb-ilova Telegram ichidan ochilganda ma’lumotlar avtomatik botga yuboriladi.\n\nYuboriladigan ma’lumot tayyor: " + payload.word_count + " ta so‘zli esse va javoblar.");
+    }
+  });
+</script>
+</body>
+</html>
